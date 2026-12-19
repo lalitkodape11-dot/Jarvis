@@ -10,7 +10,7 @@ import android.media.AudioManager
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
-import android.provider.ContactsContract
+import android.provider.ContactsContract.CommonDataKinds.Phone
 import android.provider.MediaStore
 import android.provider.Settings
 import android.speech.RecognizerIntent
@@ -167,11 +167,10 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun findContactNumber(name: String): String? {
-        val phone = ContactsContract.CommonDataKinds.Phone
         contentResolver.query(
-            phone.CONTENT_URI,
-            arrayOf(phone.NUMBER),
-            "${phone.DISPLAY_NAME} LIKE ?",
+            Phone.CONTENT_URI,
+            arrayOf(Phone.NUMBER),
+            "${Phone.DISPLAY_NAME} LIKE ?",
             arrayOf("%$name%"),
             null
         )?.use { c ->
